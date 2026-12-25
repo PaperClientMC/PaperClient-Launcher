@@ -38,6 +38,8 @@ You need Rust, the Tauri CLI 2 and the [system packages Tauri wants](https://v2.
 tauri build
 ```
 
+Every push is also built for Windows and Linux by GitHub Actions, see `.github/workflows/build.yml`.
+
 There is a cargo feature called `dev` that reads an unsigned file list from `PAPERCLIENT_MANIFEST`. `PAPERCLIENT_DATA` and `PAPERCLIENT_PROGRAM` (set both) point it to a different Minecraft folder and launcher, `PAPERCLIENT_CONFIG` moves its own settings. `PAPERCLIENT_LIST` and `PAPERCLIENT_LIST_KEY` (a public key file) use another signed list, and building with `PAPERCLIENT_VERSION` set makes it think it is another version. Never ship a build with it.
 
 ## File list

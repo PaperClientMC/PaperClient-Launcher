@@ -31,7 +31,7 @@ def answer(url):
 
 def generate(folder, name):
     key = folder / name
-    subprocess.run([str(tool.TAURI), "signer", "generate", "--ci", "-p", "", "-w", str(key)], check=True, capture_output=True)
+    subprocess.run([str(tool.TAURI) if tool.TAURI.exists() else "tauri", "signer", "generate", "--ci", "-p", "", "-w", str(key)], check=True, capture_output=True)
     return key
 
 
