@@ -10,7 +10,7 @@ use serde_json::Value;
 
 use crate::{
     error::Result,
-    manifest::{File, Manifest, plain},
+    manifest::{File, Manifest, legacy, plain},
     modrinth::Kind,
     mods::OFF,
     net,
@@ -114,7 +114,7 @@ impl Instance {
             gone(fs::remove_file(mods.join(name)))?;
         }
         if first {
-            self.carry_over(&official.data)?;
+            self.carry_over(&official.data, legacy(&manifest.minecraft))?;
         }
         self.keep(&state)?;
 
@@ -126,7 +126,7 @@ impl Instance {
             fs::create_dir_all(version.parent().expect("folder"))?;
             replace(&version, wanted.to_string().as_bytes())?;
         }
-        let java = settings.java();
+        let java = settings.java(&manifest.minecraft);
         let all = official.all_profiles();
         let (own, others) = all.split_last().expect("own file");
         for other in others {
@@ -150,8 +150,10 @@ impl Instance {
     }
 
     // Beim ersten Mal Steuerung und Serverliste aus dem normalen Minecraft übernehmen
-    fn carry_over(&self, data: &Path) -> io::Result<()> {
-        for name in ["options.txt", "servers.dat"] {
+    fn carry_over(&self, data: &Path, legacy: bool) -> io::Result<()> {
+        // Die Einstellungen von heute versteht 1.8.9 nicht
+        let names: &[&str] = if legacy { &["servers.dat"] } else { &["options.txt", "servers.dat"] };
+        for name in names {
             let (from, to) = (data.join(name), self.root.join(name));
             if from.is_file() && !to.exists() {
                 replace(&to, &fs::read(from)?)?;

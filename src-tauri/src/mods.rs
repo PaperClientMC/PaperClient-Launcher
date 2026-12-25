@@ -219,10 +219,25 @@ pub fn open(file: &Path) -> Option<Zip> {
 }
 
 fn json(zip: &mut Zip) -> Option<Value> {
-    let data = part(zip, "fabric.mod.json", 1 << 20)?;
+    let (data, forge) = match part(zip, "fabric.mod.json", 1 << 20) {
+        Some(data) => (data, false),
+        None => (part(zip, "mcmod.info", 1 << 20)?, true),
+    };
     // Manche Mods haben echte Zeilenumbrüche im Text, das ist kein gültiges JSON
     let text: String = String::from_utf8_lossy(&data).chars().map(|c| if c.is_control() { ' ' } else { c }).collect();
-    serde_json::from_str(text.trim_start_matches('\u{feff}')).ok()
+    let found: Value = serde_json::from_str(text.trim_start_matches('\u{feff}')).ok()?;
+    if !forge {
+        return Some(found);
+    }
+    // Forge 1.8.9 nennt eine Liste, mal mit und mal ohne Hülle
+    let mut first = found.get("modList").unwrap_or(&found).get(0)?.clone();
+    let all = first.as_object_mut()?;
+    for (from, to) in [("modid", "id"), ("logoFile", "icon")] {
+        if let Some(value) = all.remove(from) {
+            all.insert(to.into(), value);
+        }
+    }
+    Some(first)
 }
 
 fn part(zip: &mut Zip, name: &str, limit: u64) -> Option<Vec<u8>> {

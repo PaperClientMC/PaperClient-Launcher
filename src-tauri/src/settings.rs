@@ -2,9 +2,11 @@ use std::{fs, path::Path};
 
 use serde::{Deserialize, Serialize};
 
-use crate::{error::Result, profile::replace};
+use crate::{error::Result, manifest::legacy, profile::replace};
 
 const FLAGS: &str = "-XX:+UseZGC -XX:+UseCompactObjectHeaders -XX:+AlwaysPreTouch -XX:+UseStringDeduplication";
+// Java 8 kennt die anderen nicht und würde gar nicht starten
+const LEGACY: &str = "-XX:+UseG1GC -XX:+UseStringDeduplication";
 
 #[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]
 #[serde(default)]
@@ -44,12 +46,13 @@ impl Settings {
     }
 
     // Ohne eigene Angabe gelten die Vorgaben, die Minecraft selbst mitbringt
-    pub fn java(&self) -> Option<String> {
-        (self.memory >= 1024).then(|| format!("-Xmx{}M {FLAGS}", self.memory))
+    pub fn java(&self, minecraft: &str) -> Option<String> {
+        let flags = if legacy(minecraft) { LEGACY } else { FLAGS };
+        (self.memory >= 1024).then(|| format!("-Xmx{}M {flags}", self.memory))
     }
 }
 
 // Eigene Argumente des Spielers im Profil sind nicht von hier
 pub fn ours(java: &str) -> bool {
-    java.starts_with("-Xmx") && java.ends_with(FLAGS)
+    java.starts_with("-Xmx") && (java.ends_with(FLAGS) || java.ends_with(LEGACY))
 }

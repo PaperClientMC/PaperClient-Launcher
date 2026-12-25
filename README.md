@@ -6,6 +6,8 @@ It is not a replacement for the Minecraft Launcher. You press the button here, i
 
 You can also add other Fabric mods and shader packs, from Modrinth or from disk. The first shader brings Iris and Sodium with it, you don't have to install those yourself. All of it only ends up in the PaperClient folder, your normal Minecraft doesn't notice.
 
+Minecraft 1.8.9 works too: create an instance and pick that version. It runs on Forge, mods come from Modrinth's Forge list and there are no shaders.
+
 If you want more than one setup, make a second instance. It has its own mods, shaders, worlds and settings and shows up as its own profile in the Minecraft Launcher. Duplicating one copies everything in it, worlds included. You can also turn an instance into a code and send it to a friend. The code only holds the Modrinth IDs of the mods and shaders, the files come straight from Modrinth. Worlds and settings are not in it.
 
 The servers page lists the servers of the selected instance and, if you switch it on, which servers your friends are on. Click one and the game connects as soon as it's running. You still press Play in the Minecraft Launcher.
@@ -23,7 +25,7 @@ Everything for the game goes into your `.minecraft` folder. That's `%APPDATA%\.m
 - `paperclient/` is the game folder, with its own mods, shader packs, worlds and settings. `launcher.json` in there remembers which files came from the launcher. On the first start your `options.txt` and `servers.dat` are copied over. `paperclient-friends.json` only exists while friends in the launcher are switched on. It holds your friends list and a key that can only ask where they play, so don't pass that file on. `config/paperclient-join.json` is the server you clicked. Picking a shader changes two lines in `config/iris.properties`, that's where Iris looks.
 - `paperclient-instances/<name>/` is the same for every instance you make yourself. `instance.json` holds its name, color, Minecraft version and memory. Deleting an instance deletes this folder, and only folders with a matching `instance.json` can be deleted.
 - `versions/fabric-loader-.../` gets the Fabric version file
-- `versions`, `libraries` and `assets` get Minecraft's own files, because the Minecraft Launcher is slow at that. They come from Mojang's servers (the few Fabric libraries from Fabric's) and are checked against the checksums from there. Files that Prism, the Modrinth App or a second Minecraft folder already have are copied instead of downloaded. Whatever doesn't work out is left to the Minecraft Launcher, and Java always is.
+- `versions`, `libraries` and `assets` get Minecraft's own files, because the Minecraft Launcher is slow at that. They come from Mojang's servers (the few Fabric and Forge libraries from their own) and are checked against the checksums from there. Files that Prism, the Modrinth App or a second Minecraft folder already have are copied instead of downloaded. Whatever doesn't work out is left to the Minecraft Launcher, and Java always is.
 - `launcher_profiles.json` gets one entry per instance, the rest is left as it is. With the Store version the file is called `launcher_profiles_microsoft_store.json`. Before the first change there is a copy next to it, ending in `.before-paperclient`.
 
 The launcher's own settings and the last file list are in `%APPDATA%\dev.paperstream.paperclient.launcher`, or `~/.config/dev.paperstream.paperclient.launcher` on Linux.

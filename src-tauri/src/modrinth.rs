@@ -10,6 +10,7 @@ use serde_json::{Value, json};
 use crate::{
     error::{Problem, Result},
     instance::{Instance, Source, gone},
+    manifest::legacy,
     mods::{self, fixed, keep_only, places, safe},
     net,
     shaders::{self, IRIS, SODIUM},
@@ -34,8 +35,12 @@ impl Kind {
         if self == Self::Mod { ".jar" } else { ".zip" }
     }
 
-    fn loader(self) -> &'static str {
-        if self == Self::Mod { "fabric" } else { "iris" }
+    fn loader(self, minecraft: &str) -> &'static str {
+        match self {
+            Self::Mod if legacy(minecraft) => "forge",
+            Self::Mod => "fabric",
+            Self::Shader => "iris",
+        }
     }
 
     // Eine Mod kann auch ausgeschaltet daliegen, ein Shaderpack nicht
@@ -142,7 +147,7 @@ pub async fn search(instance: &Instance, api: &str, minecraft: &str, kind: Kind,
     let ask = |mut facets: Vec<Value>| {
         facets.push(json!([format!("versions:{minecraft}")]));
         facets.extend(match kind {
-            Kind::Mod => vec![json!(["project_type:mod"]), json!(["categories:fabric"]), json!(["client_side:required", "client_side:optional"])],
+            Kind::Mod => vec![json!(["project_type:mod"]), json!([format!("categories:{}", kind.loader(minecraft))]), json!(["client_side:required", "client_side:optional"])],
             Kind::Shader => vec![json!(["project_type:shader"]), json!(["categories:iris"])],
         });
         found(net::client().get(format!("{api}/search")).query(&[
@@ -405,7 +410,7 @@ async fn versions(api: &str, minecraft: &str, kind: Kind, project: &str) -> Resu
         return Err(Problem::new("no_version", project));
     }
     let request = net::client().get(format!("{api}/project/{project}/version")).query(&[
-        ("loaders", json!([kind.loader()]).to_string()),
+        ("loaders", json!([kind.loader(minecraft)]).to_string()),
         ("game_versions", json!([minecraft]).to_string()),
         ("include_changelog", "false".to_owned()),
     ]);
@@ -433,7 +438,7 @@ async fn outdated(instance: &Instance, api: &str, minecraft: &str, kind: Kind) -
     let files = hashes(instance, kind)?;
     let all: Vec<String> = files.keys().cloned().collect();
     let known = ask(api, "version_files", &all, json!({})).await?;
-    let filter = |kinds: &[&str]| json!({"loaders": [kind.loader()], "game_versions": [minecraft], "version_types": kinds});
+    let filter = |kinds: &[&str]| json!({"loaders": [kind.loader(minecraft)], "game_versions": [minecraft], "version_types": kinds});
     let mut found = ask(api, "version_files/update", &all, filter(&["release"])).await?;
     // Betas nur, wo schon eine liegt oder es sonst nichts Passendes gibt
     let early = known.iter().filter(|(hash, now)| now.version_type != "release" || !now.fits(minecraft) && !found.contains_key(*hash));

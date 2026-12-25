@@ -726,7 +726,7 @@ async fn add_files(app: State<'_, App>, paths: Vec<PathBuf>) -> Result<Added> {
 
 #[tauri::command]
 async fn pick_files(handle: AppHandle, app: State<'_, App>, kind: modrinth::Kind) -> Result<Added> {
-    let (name, ending) = if kind == modrinth::Kind::Mod { ("Fabric", "jar") } else { ("Shader", "zip") };
+    let (name, ending) = if kind == modrinth::Kind::Mod { ("Mods", "jar") } else { ("Shader", "zip") };
     let files = handle.dialog().file().add_filter(name, &[ending]).blocking_pick_files().unwrap_or_default();
     let paths: Vec<PathBuf> = files.into_iter().filter_map(|file| file.into_path().ok()).collect();
     if paths.is_empty() { Ok(Added::default()) } else { add_files(app, paths).await }

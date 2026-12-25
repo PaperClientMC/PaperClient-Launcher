@@ -1,6 +1,6 @@
 [package]
 name = "paperclient-launcher"
-version = "0.3.1-BETA"
+version = "0.4.0-BETA"
 description = "Keeps PaperClient up to date and opens the Minecraft Launcher with it"
 authors = ["PaperClient"]
 license = "MIT"

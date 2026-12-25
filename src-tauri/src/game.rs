@@ -239,8 +239,12 @@ fn need(file: &Value, path: String) -> Option<Need> {
     good.then(|| Need { path, url: url.into(), sha1: sha1.into(), size })
 }
 
-// Fabric nennt nur den Namen, der Ort ergibt sich daraus
+// Fabric nennt nur den Namen, der Ort ergibt sich daraus. Forge nennt beides
 fn maven(library: &Value) -> Option<Need> {
+    let file = &library["downloads"]["artifact"];
+    if let Some(path) = file["path"].as_str() {
+        return need(file, format!("libraries/{path}"));
+    }
     let mut name = library["name"].as_str()?.split(':');
     let (group, artifact, version) = (name.next()?.replace('.', "/"), name.next()?, name.next()?);
     if name.next().is_some() {

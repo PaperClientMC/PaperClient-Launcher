@@ -117,6 +117,11 @@ impl Build {
     }
 }
 
+// 1.8.9 läuft mit Forge und Java 8 statt mit Fabric
+pub fn legacy(minecraft: &str) -> bool {
+    minecraft == "1.8.9"
+}
+
 pub fn plain(name: &str) -> bool {
     !name.is_empty()
         && name.len() < 200

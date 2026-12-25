@@ -170,7 +170,7 @@ mod tests {
     fn keeps_what_the_player_changed() {
         let folder = Folder::new();
         let file = folder.join("p.json");
-        let memory = Settings { memory: 4096, ..Settings::default() }.java();
+        let memory = Settings { memory: 4096, ..Settings::default() }.java("26.4");
         write(&file, &Own::default(), Path::new("/g"), "v1", memory.as_deref()).unwrap();
         let mut root = load(&file);
         root["profiles"][KEY]["resolution"] = json!({"width": 1280, "height": 720});

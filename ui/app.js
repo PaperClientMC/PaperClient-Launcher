@@ -198,6 +198,8 @@ function paint() {
   view.version.textContent = version ? t('version', { version, minecraft }) : '';
   view.count.textContent = active || '';
   view.shader.textContent = shader ?? '';
+  // Iris gibt es für 1.8.9 nicht
+  view.shaders.hidden = minecraft === '1.8.9';
   view.chosen.textContent = data.instances.length > 1 ? data.instance.name : '';
   if (view.sideCount) view.sideCount.textContent = active || '';
   if (place === 'shaders') view.sub.textContent = t(shader ? 'shaderOn' : 'shadersOff', { name: shader });
@@ -450,7 +452,7 @@ function draw() {
     entry('instances', 'layers'),
     entry('servers', 'server'),
     entry('mods', 'layout-grid', view.sideCount),
-    entry('shaders', 'sun'),
+    ...(data.minecraft === '1.8.9' ? [] : [entry('shaders', 'sun')]),
     entry('settings', 'settings'),
     ...(data.instances.length > 1 ? [el('button', { className: 'chip', title: data.instance.name, onclick: () => open('instances') }, plane(data.instance.color), el('span', {}, data.instance.name))] : []),
     el('small', {}, t('launcherVersion', { version: data.launcher })));
