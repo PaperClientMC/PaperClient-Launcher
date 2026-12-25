@@ -1,0 +1,6 @@
+/target/
+/dist/
+/src-tauri/gen/
+__pycache__/
+*.key
+.env

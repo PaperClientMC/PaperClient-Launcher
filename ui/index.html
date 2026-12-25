@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PaperClient Launcher</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="scene.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div id="scene"></div>
+  <main id="home"></main>
+  <section id="page" hidden>
+    <i class="fold"></i>
+    <i class="fold"></i>
+    <div class="paper">
+      <nav id="side"></nav>
+      <div id="content"></div>
+    </div>
+  </section>
+  <header id="bar" data-tauri-drag-region></header>
+  <div id="drop" hidden></div>
+  <div id="toast" role="status"></div>
+</body>
+</html>

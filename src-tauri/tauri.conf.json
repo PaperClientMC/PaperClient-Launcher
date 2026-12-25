@@ -1,0 +1,62 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "PaperClient Launcher",
+  "identifier": "dev.paperstream.paperclient.launcher",
+  "build": {
+    "frontendDist": "../ui",
+    "devUrl": "http://127.0.0.1:1430"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "PaperClient Launcher",
+        "width": 1120,
+        "height": 700,
+        "minWidth": 940,
+        "minHeight": 560,
+        "center": true,
+        "preventOverflow": true,
+        "visible": false,
+        "decorations": false,
+        "backgroundColor": "#0E1015"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://cdn.modrinth.com; connect-src ipc: http://ipc.localhost",
+      "freezePrototype": true
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "appimage", "deb"],
+    "publisher": "PaperClient",
+    "copyright": "2026 PaperClient",
+    "homepage": "https://paperstream.dev",
+    "license": "MIT",
+    "category": "Game",
+    "shortDescription": "Starts Minecraft with PaperClient",
+    "longDescription": "Keeps PaperClient up to date and opens the Minecraft Launcher with it.",
+    "resources": {
+      "../LICENSE": "LICENSE",
+      "../THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md",
+      "../licenses/*": "licenses/"
+    },
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],
+    "linux": {
+      "deb": { "depends": ["xdg-utils"] }
+    },
+    "windows": {
+      "webviewInstallMode": { "type": "embedBootstrapper" },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["English", "German"],
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "sidebarImage": "windows/sidebar.bmp",
+        "headerImage": "windows/header.bmp",
+        "installerHooks": "windows/hooks.nsh"
+      }
+    }
+  }
+}

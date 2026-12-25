@@ -1,0 +1,43 @@
+[package]
+name = "paperclient-launcher"
+version = "0.3.1-BETA"
+description = "Keeps PaperClient up to date and opens the Minecraft Launcher with it"
+authors = ["PaperClient"]
+license = "MIT"
+edition = "2024"
+
+[lib]
+name = "launcher"
+
+[features]
+# Reads an unsigned manifest and other folders from the environment, never ship this
+dev = []
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+base64 = "0.22"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+minisign-verify = "0.3"
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "json", "query"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha1 = "0.11"
+sha2 = "0.11"
+sysinfo = { version = "0.40", default-features = false, features = ["system"] }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+time = "0.3"
+tokio = { version = "1", features = ["fs", "io-util", "sync", "time"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[target.'cfg(windows)'.dependencies]
+tauri-plugin-opener = "2"
+windows-sys = { version = "0.61", features = ["Win32_Storage_Packaging_Appx", "Win32_System_Registry"] }
+
+[dev-dependencies]
+time = { version = "0.3", features = ["parsing"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net"] }
+

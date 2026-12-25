@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="kd" gradientUnits="userSpaceOnUse" x1="982.0" y1="151.6" x2="428.8" y2="714.3"><stop offset="0" stop-color="#aab3c2"/><stop offset="1" stop-color="#5c6576"/></linearGradient>
+    <linearGradient id="ks" gradientUnits="userSpaceOnUse" x1="982.0" y1="151.6" x2="466.5" y2="737.9"><stop offset="0" stop-color="#c3cad6"/><stop offset="1" stop-color="#7f899b"/></linearGradient>
+    <linearGradient id="wl" gradientUnits="userSpaceOnUse" x1="982.0" y1="151.6" x2="225.3" y2="535.0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6eaf1"/></linearGradient>
+    <linearGradient id="wr" gradientUnits="userSpaceOnUse" x1="982.0" y1="151.6" x2="566.3" y2="756.9"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f6f8fb"/></linearGradient>
+  </defs>
+  <path d="M982.0 151.6L408.7 594.1L448.9 834.4Z" fill="url(#kd)" stroke="url(#kd)" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M982.0 151.6L448.9 834.4L484.0 641.3Z" fill="url(#ks)" stroke="url(#ks)" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M982.0 151.6L42.0 475.8L408.7 594.1Z" fill="url(#wl)" stroke="url(#wl)" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M982.0 151.6L484.0 641.3L648.5 872.4Z" fill="url(#wr)" stroke="url(#wr)" stroke-width="10" stroke-linejoin="round"/>
+</svg>

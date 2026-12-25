@@ -1,0 +1,55 @@
+#scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #0E1015;
+  pointer-events: none;
+}
+
+#scene > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Mond liegt bei jedem Seitenverhältnis an derselben Stelle */
+.scene-still {
+  background: url("img/landscape.webp") 71.5% 38.5% / cover no-repeat;
+}
+
+/* Unter der fertigen Landschaft muss es nicht mitgezeichnet werden */
+#scene:has(.scene-land.on) > .scene-still {
+  visibility: hidden;
+  transition: visibility 0s .6s;
+}
+
+.scene-land {
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+
+.scene-land.on {
+  opacity: 1;
+}
+
+.scene-sheet {
+  will-change: transform;
+}
+
+.scene-shade {
+  background: #0B0D12;
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+.scene-shade.on {
+  opacity: .66;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-land,
+  .scene-shade {
+    transition: none;
+  }
+}
