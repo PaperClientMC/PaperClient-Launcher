@@ -291,7 +291,9 @@ pub mod tests {
     fn adds_only_mods_and_replaces_old_versions() {
         let folder = Folder::new();
         let instance = setup(&folder);
-        let (one, two, text) = (folder.join("zoom-1.jar"), folder.join("zoom:2.jar"), folder.join("text.jar"));
+        // Doppelpunkte gibt es unter Windows in Dateinamen nicht
+        let odd = if cfg!(windows) { "zoom_2.jar" } else { "zoom:2.jar" };
+        let (one, two, text) = (folder.join("zoom-1.jar"), folder.join(odd), folder.join("text.jar"));
         fs::write(&one, jar("zoom", "1")).unwrap();
         fs::write(&two, jar("zoom", "2")).unwrap();
         fs::write(&text, "no zip").unwrap();
