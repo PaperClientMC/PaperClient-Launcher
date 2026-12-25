@@ -28,6 +28,7 @@ jobs:
       - run: rustup update stable --no-self-update
       - run: cargo test --locked --lib
       - run: tauri build --ci --bundles nsis -- --locked
+        shell: bash
       - uses: actions/upload-artifact@v7
         with:
           name: windows
